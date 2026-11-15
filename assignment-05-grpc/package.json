@@ -1,0 +1,17 @@
+{
+  "name": "f1-grpc-driver-comparison",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Naloga 5 – rezultati Formule 1 prek gRPC",
+  "scripts": {
+    "server": "node server.js",
+    "client": "node client.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1"
+  },
+  "allowScripts": {
+    "protobufjs@7.6.6": true
+  }
+}

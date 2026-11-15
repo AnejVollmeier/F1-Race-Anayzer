@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package f1;
+
+service F1Service {
+  rpc GetDrivers (Empty) returns (DriversResponse);
+  rpc GetDriver (DriverRequest) returns (Driver);
+  rpc CompareDrivers (CompareDriversRequest) returns (CompareDriversResponse);
+  rpc StreamDrivers (Empty) returns (stream Driver);
+}
+
+message Empty {}
+
+message Driver {
+  string driver = 1;
+  string team = 2;
+  int32 position = 3;
+  int32 points = 4;
+}
+
+message DriversResponse {
+  repeated Driver drivers = 1;
+}
+
+message DriverRequest {
+  string driver = 1;
+}
+
+message CompareDriversRequest {
+  string first_driver = 1;
+  string second_driver = 2;
+}
+
+message CompareDriversResponse {
+  Driver first_driver = 1;
+  Driver second_driver = 2;
+  int32 points_difference = 3;
+  string better_driver = 4;
+}
