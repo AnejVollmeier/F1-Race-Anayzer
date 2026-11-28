@@ -1,0 +1,9 @@
+{
+  "name": "assignment-07-named-pipes",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "server": "node server.js",
+    "client": "node client.js"
+  }
+}
