@@ -1,0 +1,7 @@
+{
+  "name": "f1-event-bus",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "server": "node server.js", "worker": "node worker.js" },
+  "dependencies": { "amqplib": "^0.10.9" }
+}

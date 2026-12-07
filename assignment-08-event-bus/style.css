@@ -1,0 +1,134 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, sans-serif;
+  color: #eef0f6;
+  background: #10131a;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  border-top: 5px solid #e42b37;
+}
+main {
+  max-width: 960px;
+  margin: auto;
+  padding: 48px 24px;
+}
+header {
+  margin-bottom: 30px;
+}
+.eyebrow {
+  color: #ff6872;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 18px 0;
+}
+h1 span {
+  color: #a7afc0;
+}
+p {
+  line-height: 1.65;
+}
+header > p:last-child,
+footer {
+  color: #a7afc0;
+}
+.panel {
+  background: #1b202b;
+  border: 1px solid #303848;
+  border-radius: 12px;
+  padding: 26px;
+  margin-bottom: 24px;
+}
+h2 {
+  font-size: 21px;
+  margin: 0 0 24px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+label {
+  font-size: 14px;
+  font-weight: bold;
+}
+select {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  border: 1px solid #505c70;
+  border-radius: 6px;
+  background: #10131a;
+  color: #fff;
+  font: inherit;
+}
+button {
+  margin-top: 24px;
+  padding: 14px 24px;
+  background: #d92332;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover:enabled {
+  background: #ef3544;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ff8991;
+  outline-offset: 3px;
+}
+#status {
+  color: #c3ccde;
+  margin-bottom: 0;
+}
+article {
+  background: #10131a;
+  border-radius: 8px;
+  padding: 18px;
+}
+h3 {
+  margin-top: 0;
+}
+article p {
+  color: #a7afc0;
+}
+article .score {
+  color: #fff;
+  font-weight: bold;
+}
+.winner {
+  border-left: 3px solid #e42b37;
+  padding-left: 14px;
+  font-weight: bold;
+}
+footer {
+  font-size: 12px;
+  line-height: 1.8;
+}
+@media (max-width: 600px) {
+  .choices {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding: 28px 16px;
+  }
+  .panel {
+    padding: 20px;
+  }
+}
