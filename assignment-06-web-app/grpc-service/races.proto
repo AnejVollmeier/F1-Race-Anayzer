@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package races;
+
+service RaceService {
+  rpc GetRaces (Empty) returns (RaceList);
+  rpc GetDrivers (Empty) returns (DriverList);
+  rpc GetResults (Empty) returns (ResultList);
+}
+
+message Empty {}
+
+message Race {
+  string id = 1;
+  string name = 2;
+  string circuit = 3;
+  string country = 4;
+  string date = 5;
+  int32 laps = 6;
+  double circuit_length_km = 7;
+}
+
+message Driver {
+  string id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  int32 car_number = 4;
+  string country = 5;
+  string team = 6;
+  string birth_date = 7;
+}
+
+message Result {
+  string id = 1;
+  string driver_id = 2;
+  string race_id = 3;
+  int32 position = 4;
+  int32 points = 5;
+  string fastest_lap = 6;
+  string status = 7;
+}
+
+message RaceList {
+  repeated Race races = 1;
+}
+
+message DriverList {
+  repeated Driver drivers = 1;
+}
+
+message ResultList {
+  repeated Result results = 1;
+}

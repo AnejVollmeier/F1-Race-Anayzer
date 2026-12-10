@@ -1,0 +1,25 @@
+{
+  "name": "assignment-06-web-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Naloga 6 - spletna aplikacija F1 Race Analyzer",
+  "scripts": {
+    "start": "node server.js",
+    "grpc": "node grpc-service/server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "chart.js": "4.5.1",
+    "express": "^5.1.0",
+    "fast-xml-parser": "^5.11.2",
+    "puppeteer": "25.14.0"
+  },
+  "allowScripts": {
+    "protobufjs@7.6.6": true,
+    "puppeteer@25.14.0": true
+  }
+}

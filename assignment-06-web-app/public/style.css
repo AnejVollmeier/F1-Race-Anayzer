@@ -1,0 +1,411 @@
+:root {
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --background: #f5f7fa;
+  --accent: #d92332;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header {
+  background: #fff;
+  border-top: 4px solid var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0 14px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+h1 {
+  margin: 4px 0 0;
+  font-size: 1.8rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Stanje virov */
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sources li::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.sources li.ok::before {
+  background: #16a34a;
+}
+
+.sources li.error::before {
+  background: #f59e0b;
+}
+
+.sources strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Zavihki */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  background: none;
+  color: var(--muted);
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 10px 14px;
+}
+
+.tab:hover {
+  background: none;
+  color: var(--text);
+}
+
+.tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+main {
+  padding-top: 20px;
+  padding-bottom: 40px;
+}
+
+/* Obrazci */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input,
+select,
+button {
+  font: inherit;
+  font-size: 0.9rem;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 6px;
+}
+
+input,
+select {
+  min-width: 190px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--text);
+}
+
+button {
+  border: none;
+  background: var(--text);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #334155;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button.link {
+  height: auto;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+button.link:hover {
+  color: var(--accent);
+}
+
+/* Tabele */
+.table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: #f8fafc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+.num {
+  text-align: right;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px;
+}
+
+/* Kartice */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 20px;
+  align-items: start;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* Zgodovina iskanja */
+.history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.history li:first-child {
+  border-top: none;
+}
+
+.history .repeat {
+  flex: 1;
+  height: auto;
+  padding: 8px 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.history .repeat:hover {
+  color: var(--accent);
+}
+
+.history small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.history .delete {
+  height: 24px;
+  width: 24px;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.history .delete:hover {
+  color: var(--accent);
+}
+
+/* Primerjava */
+.analysis {
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+.analysis h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.analysis p {
+  margin: 8px 0;
+}
+
+/* Vreme */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.stats span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stats strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.1rem;
+}
+
+.chart {
+  height: 360px;
+}
+
+/* Potrditveno okno */
+.dialog {
+  width: min(400px, calc(100% - 32px));
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+
+.dialog::backdrop {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.dialog p {
+  margin: 10px 0 20px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid #cbd5e1;
+}
+
+button.secondary:hover {
+  background: #f8fafc;
+}
+
+button.danger {
+  background: var(--accent);
+}
+
+button.danger:hover {
+  background: #b91c1c;
+}
+
+@media (max-width: 800px) {
+  .layout,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

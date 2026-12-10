@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>F1 Race Analyzer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container header-row">
+        <div>
+          <p class="eyebrow">TIDS · Naloga 6</p>
+          <h1>F1 Race Analyzer</h1>
+        </div>
+        <button id="refresh" type="button">Osveži podatke</button>
+      </div>
+      <div class="container">
+        <ul id="sources" class="sources"></ul>
+      </div>
+    </header>
+
+    <nav class="container tabs">
+      <button type="button" class="tab active" data-tab="standings">Lestvica</button>
+      <button type="button" class="tab" data-tab="results">Dirke in rezultati</button>
+      <button type="button" class="tab" data-tab="compare">Primerjava</button>
+      <button type="button" class="tab" data-tab="weather">Vreme</button>
+    </nav>
+
+    <main class="container">
+      <!-- Lestvica: web scraping -->
+      <section id="standings" class="panel">
+        <div class="layout">
+          <div>
+            <form id="search-form" class="filters">
+              <label>
+                Iskanje po imenu
+                <input id="search" type="search" placeholder="npr. Leclerc" />
+              </label>
+              <label>
+                Ekipa
+                <select id="team"><option value="">Vse ekipe</option></select>
+              </label>
+              <label>
+                Narodnost
+                <select id="nationality"><option value="">Vse narodnosti</option></select>
+              </label>
+              <button type="submit">Išči</button>
+            </form>
+            <p id="standings-info" class="muted"></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="num">Mesto</th>
+                    <th>Voznik</th>
+                    <th>Narodnost</th>
+                    <th>Ekipa</th>
+                    <th class="num">Točke</th>
+                  </tr>
+                </thead>
+                <tbody id="standings-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <aside class="card">
+            <div class="card-head">
+              <h2>Zgodovina iskanja</h2>
+              <button id="clear-history" type="button" class="link">Počisti vse</button>
+            </div>
+            <ul id="history" class="history"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Dirke in rezultati: gRPC -->
+      <section id="results" class="panel" hidden>
+        <form id="results-form" class="filters">
+          <label>
+            Dirka
+            <select id="race"><option value="">Vse dirke</option></select>
+          </label>
+          <label>
+            Voznik
+            <select id="race-driver"><option value="">Vsi vozniki</option></select>
+          </label>
+          <label>
+            Status
+            <select id="status">
+              <option value="">Vsi</option>
+              <option value="Finished">Finished</option>
+              <option value="DNF">DNF</option>
+            </select>
+          </label>
+        </form>
+        <p class="muted">Demonstracijski podatki iz naloge 1, pridobljeni prek gRPC storitve.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Dirka</th>
+                <th class="num">Mesto</th>
+                <th>Voznik</th>
+                <th>Ekipa</th>
+                <th class="num">Točke</th>
+                <th>Najhitrejši krog</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Primerjava: lestvica + LLM -->
+      <section id="compare" class="panel" hidden>
+        <form id="compare-form" class="filters">
+          <label>
+            Prvi voznik
+            <select id="first-driver" required></select>
+          </label>
+          <label>
+            Drugi voznik
+            <select id="second-driver" required></select>
+          </label>
+          <label>
+            Vrsta analize
+            <select id="analysis-type">
+              <option value="season">Splošna primerjava sezone</option>
+              <option value="points">Točke in uvrstitev</option>
+              <option value="teams">Ekipe in dosežki</option>
+            </select>
+          </label>
+          <button type="submit">Primerjaj</button>
+        </form>
+        <p id="compare-info" class="muted"></p>
+        <div id="compare-output" hidden>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th></th>
+                  <th id="first-name"></th>
+                  <th id="second-name"></th>
+                  <th>Razlika</th>
+                </tr>
+              </thead>
+              <tbody id="compare-body"></tbody>
+            </table>
+          </div>
+          <article id="analysis" class="card analysis"></article>
+        </div>
+      </section>
+
+      <!-- Vreme: PC-Axis -->
+      <section id="weather" class="panel" hidden>
+        <form class="filters">
+          <label>
+            Meteorološka postaja
+            <select id="station"></select>
+          </label>
+          <label>
+            Leto ali obdobje
+            <select id="period"></select>
+          </label>
+        </form>
+        <div class="stats">
+          <div class="card"><span>Povprečje</span><strong id="average">–</strong></div>
+          <div class="card"><span>Najtoplejši mesec</span><strong id="warmest">–</strong></div>
+          <div class="card"><span>Najhladnejši mesec</span><strong id="coldest">–</strong></div>
+        </div>
+        <div class="card chart">
+          <canvas id="weather-chart"></canvas>
+        </div>
+        <p class="muted">Vir: SURS, tabela 0156101S (PC-Axis). Izvor meritev ARSO, licenca CC BY 4.0.</p>
+      </section>
+    </main>
+
+    <dialog id="confirm-dialog" class="dialog">
+      <h2>Počisti zgodovino</h2>
+      <p>Ali res želiš izbrisati celotno zgodovino iskanja?</p>
+      <div class="dialog-actions">
+        <button id="confirm-cancel" type="button" class="secondary">Prekliči</button>
+        <button id="confirm-ok" type="button" class="danger">Izbriši vse</button>
+      </div>
+    </dialog>
+
+    <script src="chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
