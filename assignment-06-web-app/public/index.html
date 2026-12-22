@@ -24,7 +24,7 @@
       <button type="button" class="tab active" data-tab="standings">Lestvica</button>
       <button type="button" class="tab" data-tab="results">Dirke in rezultati</button>
       <button type="button" class="tab" data-tab="compare">Primerjava</button>
-      <button type="button" class="tab" data-tab="weather">Vreme</button>
+      <button type="button" class="tab" data-tab="pitstops">Postanki v boksih</button>
     </nav>
 
     <main class="container">
@@ -153,27 +153,41 @@
         </div>
       </section>
 
-      <!-- Vreme: PC-Axis -->
-      <section id="weather" class="panel" hidden>
+      <!-- Postanki v boksih: REST API OpenF1 -->
+      <section id="pitstops" class="panel" hidden>
         <form class="filters">
           <label>
-            Meteorološka postaja
-            <select id="station"></select>
+            Dirka
+            <select id="pit-race"></select>
           </label>
           <label>
-            Leto ali obdobje
-            <select id="period"></select>
+            Ekipa
+            <select id="pit-team"><option value="">Vse ekipe</option></select>
           </label>
         </form>
         <div class="stats">
-          <div class="card"><span>Povprečje</span><strong id="average">–</strong></div>
-          <div class="card"><span>Najtoplejši mesec</span><strong id="warmest">–</strong></div>
-          <div class="card"><span>Najhladnejši mesec</span><strong id="coldest">–</strong></div>
+          <div class="card"><span>Število postankov</span><strong id="pit-count">–</strong></div>
+          <div class="card"><span>Najhitrejši postanek</span><strong id="pit-fastest">–</strong></div>
+          <div class="card"><span>Povprečen čas</span><strong id="pit-average">–</strong></div>
         </div>
         <div class="card chart">
-          <canvas id="weather-chart"></canvas>
+          <canvas id="pit-chart"></canvas>
         </div>
-        <p class="muted">Vir: SURS, tabela 0156101S (PC-Axis). Izvor meritev ARSO, licenca CC BY 4.0.</p>
+        <h2 class="section-title">Vsi postanki</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">Krog</th>
+                <th>Voznik</th>
+                <th>Ekipa</th>
+                <th class="num">Čas v boksni stezi</th>
+              </tr>
+            </thead>
+            <tbody id="pit-body"></tbody>
+          </table>
+        </div>
+        <p class="muted">Vir: OpenF1 REST API (api.openf1.org), sezona 2024. Čas obsega celotno vožnjo skozi boksno stezo.</p>
       </section>
     </main>
 

@@ -14,12 +14,19 @@ db.exec(`
     team TEXT NOT NULL,
     points REAL NOT NULL
   );
-  CREATE TABLE IF NOT EXISTS weather (
-    station TEXT NOT NULL,
-    period TEXT NOT NULL,
-    month INTEGER NOT NULL,
-    temperature REAL,
-    PRIMARY KEY (station, period, month)
+  DROP TABLE IF EXISTS weather;
+  CREATE TABLE IF NOT EXISTS pit_races (
+    session_key INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    date TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS pit_stops (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_key INTEGER NOT NULL,
+    driver TEXT NOT NULL,
+    team TEXT NOT NULL,
+    lap INTEGER,
+    duration REAL NOT NULL
   );
   CREATE TABLE IF NOT EXISTS races (
     id TEXT PRIMARY KEY,
@@ -66,6 +73,7 @@ db.exec(`
     updated_at TEXT,
     error TEXT
   );
+  DELETE FROM source_status WHERE source = 'pcaxis';
 `);
 
 // Več zapisov shranimo v eni transakciji: uspejo vsi ali noben.
@@ -144,39 +152,43 @@ function getDriverFilters() {
   return { teams, nationalities };
 }
 
-// ---------- Vreme (PC-Axis) ----------
+// ---------- Postanki v boksih (REST API OpenF1) ----------
 
-function saveWeather(rows) {
+function savePitStops({ races, stops }) {
   transaction(() => {
-    db.exec("DELETE FROM weather");
-    const insert = db.prepare(
-      "INSERT INTO weather (station, period, month, temperature) VALUES (?, ?, ?, ?)",
+    db.exec("DELETE FROM pit_races; DELETE FROM pit_stops;");
+    const insertRace = db.prepare(
+      "INSERT INTO pit_races (session_key, name, date) VALUES (?, ?, ?)",
     );
-    for (const r of rows) {
-      insert.run(r.station, r.period, r.month, r.temperature);
+    for (const r of races) insertRace.run(r.sessionKey, r.name, r.date);
+    const insertStop = db.prepare(
+      "INSERT INTO pit_stops (session_key, driver, team, lap, duration) VALUES (?, ?, ?, ?, ?)",
+    );
+    for (const s of stops) {
+      insertStop.run(s.sessionKey, s.driver, s.team, s.lap, s.duration);
     }
   });
 }
 
-function getWeatherOptions() {
-  // rowid ohrani vrstni red iz izvorne datoteke.
-  const stations = db
-    .prepare("SELECT station FROM weather GROUP BY station ORDER BY MIN(rowid)")
-    .all()
-    .map((row) => row.station);
-  const periods = db
-    .prepare("SELECT period FROM weather GROUP BY period ORDER BY MIN(rowid)")
-    .all()
-    .map((row) => row.period);
-  return { stations, periods };
+function getPitRaces() {
+  return db.prepare("SELECT * FROM pit_races ORDER BY date").all();
 }
 
-function getWeather(station, period) {
+function getPitTeams(sessionKey) {
+  return db
+    .prepare("SELECT DISTINCT team FROM pit_stops WHERE session_key = ? ORDER BY team")
+    .all(sessionKey)
+    .map((row) => row.team);
+}
+
+function getPitStops(sessionKey, team = "") {
   return db
     .prepare(
-      "SELECT month, temperature FROM weather WHERE station = ? AND period = ? ORDER BY month",
+      `SELECT driver, team, lap, duration FROM pit_stops
+       WHERE session_key = ? AND (? = '' OR team = ?)
+       ORDER BY duration`,
     )
-    .all(station, period);
+    .all(sessionKey, team, team);
 }
 
 // ---------- Dirke in rezultati (gRPC) ----------
@@ -283,9 +295,10 @@ module.exports = {
   getDrivers,
   getDriver,
   getDriverFilters,
-  saveWeather,
-  getWeatherOptions,
-  getWeather,
+  savePitStops,
+  getPitRaces,
+  getPitTeams,
+  getPitStops,
   saveRaceData,
   getRaces,
   getRaceDrivers,

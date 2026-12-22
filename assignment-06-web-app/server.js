@@ -117,14 +117,18 @@ app.post("/api/compare", async (req, res) => {
   res.json({ first, second, analysis });
 });
 
-// ---------- Vreme ----------
+// ---------- Postanki v boksih ----------
 
-app.get("/api/weather/options", (req, res) => {
-  res.json(db.getWeatherOptions());
+app.get("/api/pitstops/races", (req, res) => {
+  res.json(db.getPitRaces());
 });
 
-app.get("/api/weather", (req, res) => {
-  res.json(db.getWeather(text(req.query.station), text(req.query.period)));
+app.get("/api/pitstops", (req, res) => {
+  const sessionKey = Number(req.query.race);
+  res.json({
+    teams: db.getPitTeams(sessionKey),
+    stops: db.getPitStops(sessionKey, text(req.query.team)),
+  });
 });
 
 app.use((error, req, res, next) => {

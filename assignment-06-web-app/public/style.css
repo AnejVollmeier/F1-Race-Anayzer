@@ -353,6 +353,10 @@ tbody tr:hover {
   height: 360px;
 }
 
+.section-title {
+  margin: 24px 0 10px;
+}
+
 /* Potrditveno okno */
 .dialog {
   width: min(400px, calc(100% - 32px));

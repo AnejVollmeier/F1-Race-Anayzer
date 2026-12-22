@@ -1,16 +1,12 @@
 const sourceNames = {
   scraping: "Web scraping",
-  pcaxis: "PC-Axis",
+  rest: "REST API",
   grpc: "gRPC",
   llm: "LLM",
 };
-const months = [
-  "Jan", "Feb", "Mar", "Apr", "Maj", "Jun",
-  "Jul", "Avg", "Sep", "Okt", "Nov", "Dec",
-];
 const $ = (id) => document.getElementById(id);
 let lastUpdates = "";
-let weatherChart;
+let pitChart;
 
 // ---------- Pomožne funkcije ----------
 
@@ -38,8 +34,8 @@ function plural(number, forms) {
   return `${number} ${forms[form]}`;
 }
 
-function temperature(value) {
-  return value === null ? "ni podatka" : `${value.toFixed(1).replace(".", ",")} °C`;
+function seconds(value) {
+  return `${value.toFixed(1).replace(".", ",")} s`;
 }
 
 // Vrstico tabele sestavimo s textContent, zato zunanji podatki ne morejo vstaviti HTML.
@@ -368,56 +364,69 @@ $("compare-form").addEventListener("submit", async (event) => {
   }
 });
 
-// ---------- Vreme ----------
+// ---------- Postanki v boksih ----------
 
-async function loadWeatherOptions() {
-  const { stations, periods } = await api("/api/weather/options");
-  fillSelect($("station"), stations.map((s) => [s, s]));
-  fillSelect($("period"), periods.map((p) => [p, p]));
+async function loadPitRaces() {
+  const races = await api("/api/pitstops/races");
+  fillSelect($("pit-race"), races.map((r) => [r.session_key, `${r.name} · ${r.date}`]));
 }
 
-async function loadWeather() {
-  if (!$("station").value || !$("period").value) return;
-  const params = new URLSearchParams({
-    station: $("station").value,
-    period: $("period").value,
-  });
-  const rows = await api(`/api/weather?${params}`);
-  const values = rows.map((r) => r.temperature);
-  const available = values.filter((v) => v !== null);
+async function loadPitStops() {
+  if (!$("pit-race").value) return;
+  const params = new URLSearchParams({ race: $("pit-race").value, team: $("pit-team").value });
+  const { teams, stops } = await api(`/api/pitstops?${params}`);
+  fillSelect($("pit-team"), teams.map((t) => [t, t]), "Vse ekipe");
 
-  if (available.length) {
-    const average = available.reduce((sum, v) => sum + v, 0) / available.length;
-    const max = Math.max(...available);
-    const min = Math.min(...available);
-    $("average").textContent = temperature(average);
-    $("warmest").textContent = `${months[values.indexOf(max)]} · ${temperature(max)}`;
-    $("coldest").textContent = `${months[values.indexOf(min)]} · ${temperature(min)}`;
+  // Postanki so že urejeni od najhitrejšega do najpočasnejšega.
+  $("pit-count").textContent = stops.length;
+  if (stops.length) {
+    const average = stops.reduce((sum, s) => sum + s.duration, 0) / stops.length;
+    $("pit-fastest").textContent = `${stops[0].driver} · ${seconds(stops[0].duration)}`;
+    $("pit-average").textContent = seconds(average);
   } else {
-    ["average", "warmest", "coldest"].forEach((id) => ($(id).textContent = "ni podatka"));
+    $("pit-fastest").textContent = "–";
+    $("pit-average").textContent = "–";
   }
 
-  if (!weatherChart) {
-    weatherChart = new Chart($("weather-chart"), {
+  fillTable(
+    $("pit-body"),
+    stops.map((s) => [s.lap ?? "–", s.driver, s.team, seconds(s.duration)]),
+    4,
+    [0, 3],
+  );
+
+  // Graf: najhitrejši postanek vsakega voznika.
+  const fastest = new Map();
+  for (const stop of stops) {
+    if (!fastest.has(stop.driver)) fastest.set(stop.driver, stop.duration);
+  }
+  if (!pitChart) {
+    pitChart = new Chart($("pit-chart"), {
       type: "bar",
-      data: { labels: months, datasets: [{ data: [], backgroundColor: "#286caa", borderRadius: 3 }] },
+      data: { labels: [], datasets: [{ data: [], backgroundColor: "#286caa", borderRadius: 3 }] },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         animation: false,
         plugins: {
           legend: { display: false },
-          tooltip: { callbacks: { label: (context) => temperature(context.raw) } },
+          title: { display: true, text: "Najhitrejši postanek posameznega voznika" },
+          tooltip: { callbacks: { label: (context) => seconds(context.raw) } },
         },
-        scales: { y: { title: { display: true, text: "Temperatura (°C)" } } },
+        scales: { y: { title: { display: true, text: "Čas (s)" } } },
       },
     });
   }
-  weatherChart.data.datasets[0].data = values;
-  weatherChart.update();
+  pitChart.data.labels = [...fastest.keys()];
+  pitChart.data.datasets[0].data = [...fastest.values()];
+  pitChart.update();
 }
 
-["station", "period"].forEach((id) => $(id).addEventListener("change", loadWeather));
+$("pit-race").addEventListener("change", () => {
+  $("pit-team").value = "";
+  loadPitStops();
+});
+$("pit-team").addEventListener("change", loadPitStops);
 
 // ---------- Zagon ----------
 
@@ -427,7 +436,7 @@ async function loadAll() {
     loadHistory(),
     loadRaceFilters().then(loadResults),
     loadCompareDrivers(),
-    loadWeatherOptions().then(loadWeather),
+    loadPitRaces().then(loadPitStops),
   ]).catch((error) => console.error(error));
 }
 

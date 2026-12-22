@@ -1,6 +1,6 @@
 const db = require("./db");
 const { scrapeStandings } = require("./sources/scraper");
-const { fetchWeather } = require("./sources/pcaxis");
+const { fetchPitStops } = require("./sources/openf1");
 const { fetchRaceData } = require("./sources/grpc-client");
 
 const HOUR = 60 * 60 * 1000;
@@ -13,10 +13,10 @@ const sources = {
       db.saveDrivers(await scrapeStandings());
     },
   },
-  pcaxis: {
-    interval: 24 * HOUR,
+  rest: {
+    interval: 12 * HOUR,
     async refresh() {
-      db.saveWeather(await fetchWeather());
+      db.savePitStops(await fetchPitStops());
     },
   },
   grpc: {
