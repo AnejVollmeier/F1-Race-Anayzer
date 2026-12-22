@@ -10,7 +10,6 @@
     <header>
       <div class="container header-row">
         <div>
-          <p class="eyebrow">TIDS · Naloga 6</p>
           <h1>F1 Race Analyzer</h1>
         </div>
         <button id="refresh" type="button">Osveži podatke</button>
@@ -21,10 +20,16 @@
     </header>
 
     <nav class="container tabs">
-      <button type="button" class="tab active" data-tab="standings">Lestvica</button>
-      <button type="button" class="tab" data-tab="results">Dirke in rezultati</button>
+      <button type="button" class="tab active" data-tab="standings">
+        Lestvica
+      </button>
+      <button type="button" class="tab" data-tab="results">
+        Dirke in rezultati
+      </button>
       <button type="button" class="tab" data-tab="compare">Primerjava</button>
-      <button type="button" class="tab" data-tab="pitstops">Postanki v boksih</button>
+      <button type="button" class="tab" data-tab="pitstops">
+        Postanki v boksih
+      </button>
     </nav>
 
     <main class="container">
@@ -39,11 +44,15 @@
               </label>
               <label>
                 Ekipa
-                <select id="team"><option value="">Vse ekipe</option></select>
+                <select id="team">
+                  <option value="">Vse ekipe</option>
+                </select>
               </label>
               <label>
                 Narodnost
-                <select id="nationality"><option value="">Vse narodnosti</option></select>
+                <select id="nationality">
+                  <option value="">Vse narodnosti</option>
+                </select>
               </label>
               <button type="submit">Išči</button>
             </form>
@@ -66,7 +75,9 @@
           <aside class="card">
             <div class="card-head">
               <h2>Zgodovina iskanja</h2>
-              <button id="clear-history" type="button" class="link">Počisti vse</button>
+              <button id="clear-history" type="button" class="link">
+                Počisti vse
+              </button>
             </div>
             <ul id="history" class="history"></ul>
           </aside>
@@ -78,11 +89,15 @@
         <form id="results-form" class="filters">
           <label>
             Dirka
-            <select id="race"><option value="">Vse dirke</option></select>
+            <select id="race">
+              <option value="">Vse dirke</option>
+            </select>
           </label>
           <label>
             Voznik
-            <select id="race-driver"><option value="">Vsi vozniki</option></select>
+            <select id="race-driver">
+              <option value="">Vsi vozniki</option>
+            </select>
           </label>
           <label>
             Status
@@ -93,7 +108,9 @@
             </select>
           </label>
         </form>
-        <p class="muted">Demonstracijski podatki iz naloge 1, pridobljeni prek gRPC storitve.</p>
+        <p class="muted">
+          Demonstracijski podatki iz naloge 1, pridobljeni prek gRPC storitve.
+        </p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -162,13 +179,21 @@
           </label>
           <label>
             Ekipa
-            <select id="pit-team"><option value="">Vse ekipe</option></select>
+            <select id="pit-team">
+              <option value="">Vse ekipe</option>
+            </select>
           </label>
         </form>
         <div class="stats">
-          <div class="card"><span>Število postankov</span><strong id="pit-count">–</strong></div>
-          <div class="card"><span>Najhitrejši postanek</span><strong id="pit-fastest">–</strong></div>
-          <div class="card"><span>Povprečen čas</span><strong id="pit-average">–</strong></div>
+          <div class="card">
+            <span>Število postankov</span><strong id="pit-count">–</strong>
+          </div>
+          <div class="card">
+            <span>Najhitrejši postanek</span><strong id="pit-fastest">–</strong>
+          </div>
+          <div class="card">
+            <span>Povprečen čas</span><strong id="pit-average">–</strong>
+          </div>
         </div>
         <div class="card chart">
           <canvas id="pit-chart"></canvas>
@@ -187,7 +212,10 @@
             <tbody id="pit-body"></tbody>
           </table>
         </div>
-        <p class="muted">Vir: OpenF1 REST API (api.openf1.org), sezona 2024. Čas obsega celotno vožnjo skozi boksno stezo.</p>
+        <p class="muted">
+          Vir: OpenF1 REST API (api.openf1.org), sezona 2024. Čas obsega celotno
+          vožnjo skozi boksno stezo.
+        </p>
       </section>
     </main>
 
@@ -195,8 +223,12 @@
       <h2>Počisti zgodovino</h2>
       <p>Ali res želiš izbrisati celotno zgodovino iskanja?</p>
       <div class="dialog-actions">
-        <button id="confirm-cancel" type="button" class="secondary">Prekliči</button>
-        <button id="confirm-ok" type="button" class="danger">Izbriši vse</button>
+        <button id="confirm-cancel" type="button" class="secondary">
+          Prekliči
+        </button>
+        <button id="confirm-ok" type="button" class="danger">
+          Izbriši vse
+        </button>
       </div>
     </dialog>
 
